@@ -1,0 +1,95 @@
+/* OxyCare – proposition 7 */
+:root { --imperial: #3C1E5D; --plum: #7A4B8E; --ice: #88B2DC; --lilac: #C8B6DC; --cream: #F3ECE7; --ink: #2A1A3D; --text: #5E5368; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body { margin: 0; font: 400 17px/1.65 "DM Sans", system-ui, sans-serif; color: var(--text); background: var(--cream); }
+html[lang="ar"] body { font-family: Tajawal, system-ui, sans-serif; font-size: 18px; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+h1, h2, h3 { font-family: Fraunces, Georgia, serif; font-weight: 600; color: var(--ink); line-height: 1.12; margin: 0 0 14px; }
+html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3 { font-family: Tajawal, sans-serif; font-weight: 700; line-height: 1.3; }
+h2 { font-size: clamp(1.9rem, 4vw, 2.8rem); }
+h3 { font-size: 1.45rem; }
+p { margin: 0 0 14px; }
+.wrap { width: min(1100px, 100% - 32px); margin-inline: auto; }
+
+.btn { display: inline-block; background: #fff; color: var(--imperial); font-weight: 700; text-decoration: none; padding: 16px 30px; border-radius: 999px; cursor: pointer; transition: transform .2s, background .2s; }
+.btn:hover { transform: translateY(-2px); background: var(--cream); }
+
+/* En-tête */
+.header { position: fixed; inset: 0 0 auto; z-index: 50; transition: background .3s, box-shadow .3s; }
+.header.is-solid { background: rgba(255,255,255,.95); backdrop-filter: blur(10px); box-shadow: 0 6px 24px -18px rgba(0,0,0,.5); }
+.header__in { display: flex; align-items: center; gap: 24px; padding: 12px 0; }
+.header__logo { background: #fff; border-radius: 14px; padding: 4px 10px; }
+.header__logo img { height: 44px; width: auto; }
+.nav { display: flex; gap: 26px; margin-inline-start: auto; }
+.nav a { text-decoration: none; color: #fff; font-weight: 500; }
+.header.is-solid .nav a { color: var(--ink); }
+.nav a:hover { opacity: .75; }
+.lang { font: 700 .95rem Tajawal, sans-serif; border: 1px solid rgba(255,255,255,.6); color: #fff; background: transparent; padding: 8px 16px; border-radius: 999px; cursor: pointer; }
+.header.is-solid .lang { color: var(--imperial); border-color: var(--lilac); }
+
+/* Hero plein écran */
+.hero { position: relative; min-height: 92vh; display: flex; align-items: flex-end; color: #fff; overflow: hidden; }
+.hero__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(42,26,61,.45) 0%, rgba(42,26,61,.15) 35%, rgba(42,26,61,.88) 100%); }
+.hero__in { position: relative; z-index: 1; padding: 140px 0 80px; }
+.hero__tag { font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: .82rem; color: var(--lilac); }
+html[lang="ar"] .hero__tag { letter-spacing: 0; }
+.hero h1 { color: #fff; font-size: clamp(2.4rem, 6vw, 4.4rem); max-width: 13em; }
+.hero__lead { font-size: 1.15rem; max-width: 34em; color: rgba(255,255,255,.9); margin-bottom: 30px; }
+
+/* Étapes */
+.steps { padding: 96px 0 80px; }
+.steps ol { list-style: none; padding: 0; margin: 36px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.steps li { background: #fff; border-radius: 24px; padding: 32px 28px; }
+.steps span { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--imperial); color: #fff; font: 600 1.3rem Fraunces, serif; margin-bottom: 18px; }
+.steps h3 { font-size: 1.25rem; }
+.steps p { margin: 0; }
+
+/* Services en rangées alternées */
+.services { background: #fff; padding: 96px 0; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; margin-top: 56px; }
+.row:nth-of-type(even) img { order: 2; }
+.row img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 28px; }
+.more { font-weight: 700; color: var(--imperial); text-decoration: none; border-bottom: 2px solid var(--lilac); padding-bottom: 2px; cursor: pointer; }
+.more:hover { color: var(--plum); }
+
+/* Citation */
+.quote { background: var(--imperial); color: #fff; padding: 80px 0; }
+.quote__in { display: grid; grid-template-columns: 1fr 1.2fr; gap: 56px; align-items: center; }
+.quote img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 50%; max-width: 380px; justify-self: center; border: 6px solid rgba(255,255,255,.12); }
+.quote blockquote { margin: 0; }
+.quote blockquote p { font: 500 clamp(2rem, 4.6vw, 3.4rem)/1.15 Fraunces, serif; margin-bottom: 20px; }
+html[lang="ar"] .quote blockquote p { font-family: Tajawal, sans-serif; font-weight: 700; }
+.quote blockquote footer { font-size: 1.6rem; color: var(--lilac); }
+
+/* Contact */
+.contact { padding: 96px 0 72px; text-align: center; }
+.contact__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 36px; text-align: start; }
+.contact__item { display: flex; flex-direction: column; gap: 4px; background: #fff; border-radius: 20px; padding: 24px; text-decoration: none; transition: transform .2s, box-shadow .2s; cursor: pointer; min-width: 0; }
+.contact__item:hover { transform: translateY(-3px); box-shadow: 0 16px 30px -20px rgba(60,30,93,.5); }
+.contact__item strong { color: var(--ink); font-size: 1.05rem; }
+.contact__item span { font-size: .92rem; overflow-wrap: anywhere; }
+.contact__item--wa { background: #1FA855; }
+.contact__item--wa strong, .contact__item--wa span { color: #fff; }
+
+.footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 24px 0 32px; border-top: 1px solid rgba(60,30,93,.12); font-size: .88rem; }
+
+@media (max-width: 900px) {
+  .steps ol, .contact__grid { grid-template-columns: 1fr 1fr; }
+  .row, .quote__in { grid-template-columns: 1fr; gap: 24px; }
+  .row:nth-of-type(even) img { order: 0; }
+  .quote img { max-width: 260px; }
+  .quote blockquote { text-align: center; }
+}
+@media (max-width: 640px) {
+  .nav { display: none; }
+  .lang { margin-inline-start: auto; }
+  .hero { min-height: 88vh; }
+  .hero__in { padding-bottom: 56px; }
+  .btn { width: 100%; text-align: center; }
+  .steps, .services, .contact { padding-top: 64px; padding-bottom: 64px; }
+  .steps ol, .contact__grid { grid-template-columns: 1fr; }
+  .row { margin-top: 44px; }
+}
